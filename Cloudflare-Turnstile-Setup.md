@@ -147,9 +147,25 @@ HTTP/2 403
 | `template.yaml` | Adds `TurnstileSecretKey` parameter and `TURNSTILE_SECRET_KEY` env var |
 | `README.md` / `DEPLOY.md` | Documents env vars and deploy command |
 
+## Adding a New Hostname (Custom Domain)
+
+Cloudflare Turnstile validates the widget's hostname at challenge time. If the app is served from a new domain — for example after setting up a custom domain like `textit2medoc.jaycloud.net` — the Turnstile widget will fail to load with an "Unable to connect to website" error until the new hostname is whitelisted.
+
+**Symptom:** the Turnstile widget area shows a Cloudflare error frame and the Send test notification button stays disabled.
+
+**Fix:**
+
+1. Cloudflare Dashboard → **Turnstile** → find your widget → **Edit Widget**
+2. Add the new hostname to the allowed hostnames list (e.g. `textit2medoc.jaycloud.net`)
+3. Save
+
+No code changes, no redeploy, and no change to the site key or secret key are needed. The same widget credentials work across all whitelisted hostnames. Changes take effect immediately.
+
+**Keep both hostnames listed** if you want the Turnstile widget to work on both the custom domain and the original `*.amplifyapp.com` URL — Amplify serves both simultaneously.
+
 ## Security Notes
 
-- The Turnstile **site key** belongs in Amplify.
+- The Turnstile **site key** belongs in Amplify environment variables.
 - The Turnstile **secret key** belongs only in the backend SAM parameter.
 - Do not store the real secret in `samconfig.toml`, README, wiki, git history, or frontend env vars.
 - Turnstile is an abuse-control layer, not user authentication.
