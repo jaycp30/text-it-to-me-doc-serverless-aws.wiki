@@ -64,7 +64,7 @@ Deploy the backend with the Turnstile secret as a SAM parameter:
 sam build
 sam deploy --parameter-overrides \
   BedrockModelId="jp.anthropic.claude-sonnet-4-6" \
-  SesFromEmail="noreply@jaycloud.net" \
+  SesFromEmail="noreply@example.com" \
   TurnstileSecretKey="sample-secret-keys-qwertt6788kjhg4575"
 ```
 
