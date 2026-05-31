@@ -8,6 +8,7 @@ Reference notes and design explanations for the serverless prescription-reader /
 - [[Cloudflare Turnstile Setup|Cloudflare-Turnstile-Setup]] — how the public `/notify-test` endpoint is protected with Cloudflare Turnstile, including frontend/backend configuration and QA checks.
 - [[Security & Secrets|Security-and-Secrets]] — how `MagicLinkSecret` and other SAM secrets are generated, stored in AWS Secrets Manager, and passed at deploy time.
 - [[AI Topic Constraints|AI-Topic-Constraints]] — how the chatbot is limited to prescription-only topics through system prompt engineering: the constraints applied, how each one works, and what the design does not cover.
+- [[Custom Domain Setup|Custom-Domain-Setup]] — how to attach a custom subdomain (e.g. `textit2medoc.jaycloud.net`) to the Amplify app, why the `AppUrl` SAM parameter exists, and the full provisioning procedure.
 
 ---
 
