@@ -7,6 +7,7 @@ Reference notes and design explanations for the serverless prescription-reader /
 - [[Client Storage vs. AWS Infrastructure|Client-Storage-vs-AWS-Infrastructure]] — what "storage" means in the session model (browser `localStorage`) vs. AWS server-side storage (AL2023/EBS), and how the no-login session + magic link work.
 - [[Cloudflare Turnstile Setup|Cloudflare-Turnstile-Setup]] — how the public `/notify-test` endpoint is protected with Cloudflare Turnstile, including frontend/backend configuration and QA checks.
 - [[Security & Secrets|Security-and-Secrets]] — how `MagicLinkSecret` and other SAM secrets are generated, stored in AWS Secrets Manager, and passed at deploy time.
+- [[AI Topic Constraints|AI-Topic-Constraints]] — how the chatbot is limited to prescription-only topics through system prompt engineering: the constraints applied, how each one works, and what the design does not cover.
 
 ---
 
