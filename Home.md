@@ -9,6 +9,7 @@ Reference notes and design explanations for the serverless prescription-reader /
 - [[Security & Secrets|Security-and-Secrets]] — how `MagicLinkSecret` and other SAM secrets are generated, stored in AWS Secrets Manager, and passed at deploy time.
 - [[AI Topic Constraints|AI-Topic-Constraints]] — how the chatbot is limited to prescription-only topics through system prompt engineering: the constraints applied, how each one works, and what the design does not cover.
 - [[Custom Domain Setup|Custom-Domain-Setup]] — how to attach a custom subdomain (e.g. `textit2medoc.jaycloud.net`) to the Amplify app, why the `AppUrl` SAM parameter exists, and the full provisioning procedure.
+- [[Async/Await in This Codebase|Async-Await-In-This-Codebase]] — what `async/await` means, why every Lambda handler uses it, and how `Promise.all` vs `Promise.allSettled` are used differently across the app.
 
 ---
 
